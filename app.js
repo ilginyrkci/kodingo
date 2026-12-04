@@ -1515,21 +1515,8 @@ try {
   console.error("Kayıtlı oturum okunamadı:", error);
 }
 
-(function initThemeAndLoader() {
-  const themeBtn = $("#themeToggleBtn");
-  const applyTheme = mode => {
-    const isLight = mode === "light";
-    document.body.classList.toggle("light-theme", isLight);
-    if (themeBtn) themeBtn.textContent = isLight ? "☀️ Aydınlık Mod" : "🌙 Karanlık Mod";
-  };
-  try { applyTheme(localStorage.getItem("kodingo-theme") || "dark"); } catch {}
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const next = document.body.classList.contains("light-theme") ? "dark" : "light";
-      applyTheme(next);
-      try { localStorage.setItem("kodingo-theme", next); } catch {}
-    });
-  }
+(function initLoader() {
+  document.body.classList.remove("light-theme");
   const loader = $("#appLoader");
   if (loader) {
     setTimeout(() => loader.classList.add("hidden"), 250);
