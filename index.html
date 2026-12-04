@@ -12,10 +12,16 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=29">
 </head>
 
 <body>
+  <div id="appLoader" class="app-loader" aria-hidden="true">
+    <div class="app-loader-inner">
+      <img src="image/2.png" alt="Kodingo" class="app-loader-logo">
+      <div class="app-loader-spinner"></div>
+    </div>
+  </div>
   <div id="publicView" class="public-view">
     <header class="public-header">
       <a class="brand public-brand" href="#home" aria-label="Kodingo ana sayfa"><img class="brand-mark brand-logo-img"
@@ -288,8 +294,10 @@
         <a class="nav-link" href="#achievements" data-section="achievements"><span class="nav-icon">✧</span> Rozetler
           <span class="nav-count" id="badgeNavCount">0</span></a>
         <a class="nav-link" href="#profile" data-section="profile"><span class="nav-icon">👤</span> Profilim</a>
+        <a class="nav-link" href="#story" data-section="story"><span class="nav-icon">📖</span> Proje Hikayesi</a>
       </nav>
       <div class="sidebar-spacer"></div>
+      <button id="themeToggleBtn" class="theme-toggle-btn" type="button" title="Karanlık / Aydınlık Mod">🌙 Karanlık Mod</button>
       <button id="returnToSiteButton" class="site-home-button" type="button"><span class="nav-icon">↗</span> Site ana
         sayfası</button>
       <div class="sidebar-quote"><span class="quote-spark">✦</span>
@@ -497,6 +505,31 @@
         <div id="achievementGrid" class="achievement-grid"></div>
       </section>
 
+      <section id="storySection" class="page-section hidden">
+        <div class="page-heading">
+          <p class="section-kicker">GELİŞTİRME SÜRECİ</p>
+          <h1>Proje Hikayesi</h1>
+          <p>Kodingo'yu geliştirirken yaşadığım süreç, karşılaştığım zorluklar ve çözümler.</p>
+        </div>
+        <div class="story-grid">
+          <article class="panel story-card">
+            <span class="story-badge">01 · HEDEF</span>
+            <h3>Ne yapmak istedim?</h3>
+            <p>HTML, CSS ve JavaScript öğrenmek isteyenler için Duolingo tarzında adım adım ilerleyen, kilitli üniteleri ve ünite sonu sınavları olan, aynı zamanda ücretsiz Groq yapay zeka destekli Türkçe bir kodlama öğretmeni sunan etkileşimli bir öğrenme platformu yapmak istedim.</p>
+          </article>
+          <article class="panel story-card">
+            <span class="story-badge">02 · ZORLUKLAR</span>
+            <h3>Hangi zorlukla karşılaştım?</h3>
+            <p>Ücretsiz API entegrasyonunda model uyumluluğu ve port çakışması yaşadım; tarayıcı önbelleği (cache) nedeniyle CSS/JS değişiklikleri hemen yansımadı. Ayrıca CSS Grid içinde uzun sohbet başlıklarının taşması ve üç farklı dilin (HTML, CSS, JS) ilerlemelerinin birbirine karışması gibi teknik sorunlarla karşılaştım.</p>
+          </article>
+          <article class="panel story-card">
+            <span class="story-badge">03 · ÇÖZÜM</span>
+            <h3>Nasıl çözdüm?</h3>
+            <p>Groq API'deki aktif modelleri listeleyip uygun modeli seçtim, eski sunucu süreçlerini temizledim ve önbellek için sürüm parametreleri ekledim. CSS Grid'e <code>minmax(0, 1fr)</code> uygulayarak taşmaları önledim ve her öğrenme alanı için ayrı ilerleme durumu (<code>trackProgress</code>) tutan bir yapı kurdum.</p>
+          </article>
+        </div>
+      </section>
+
       <section id="profileSection" class="page-section hidden">
         <div class="page-heading">
           <p class="section-kicker">HESAP BİLGİLERİ</p>
@@ -637,7 +670,7 @@
     </article>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=25"></script>
+  <script src="app.js?v=29"></script>
 </body>
 
 </html>

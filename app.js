@@ -946,11 +946,12 @@ function renderApp() {
 }
 
 function navigate(section) {
-  const valid = ["overview", "assistant", "roadmap", "achievements", "profile"].includes(section) ? section : "overview";
+  const valid = ["overview", "assistant", "roadmap", "achievements", "profile", "story"].includes(section) ? section : "overview";
   $$(".page-section").forEach(page => page.classList.add("hidden"));
   $(`#${valid}Section`).classList.remove("hidden");
   $$(".nav-link").forEach(link => link.classList.toggle("active", link.dataset.section === valid));
-  $("#breadcrumbName").textContent = { overview: "Ana sayfa", assistant: "AI öğretmen", roadmap: "Öğrenme planı", achievements: "Rozetler", profile: "Profilim" }[valid];
+  $("#breadcrumbName").textContent = { overview: "Ana sayfa", assistant: "AI öğretmen", roadmap: "Öğrenme planı", achievements: "Rozetler", profile: "Profilim", story: "Proje Hikayesi" }[valid];
+  try { sessionStorage.setItem("kodingo-active-section", valid); } catch {}
   $("#sidebar").classList.remove("open");
   if (valid === "overview") requestAnimationFrame(renderChart);
 }
@@ -1505,10 +1506,35 @@ document.addEventListener("click", event => {
 
 try {
   const savedEmail = sessionStorage.getItem(SESSION_KEY);
-  if (savedEmail && readAccounts()[savedEmail]) enterApp(savedEmail);
+  if (savedEmail && readAccounts()[savedEmail]) {
+    enterApp(savedEmail);
+    const savedSection = sessionStorage.getItem("kodingo-active-section");
+    if (savedSection) navigate(savedSection);
+  }
 } catch (error) {
   console.error("Kayıtlı oturum okunamadı:", error);
 }
+
+(function initThemeAndLoader() {
+  const themeBtn = $("#themeToggleBtn");
+  const applyTheme = mode => {
+    const isLight = mode === "light";
+    document.body.classList.toggle("light-theme", isLight);
+    if (themeBtn) themeBtn.textContent = isLight ? "☀️ Aydınlık Mod" : "🌙 Karanlık Mod";
+  };
+  try { applyTheme(localStorage.getItem("kodingo-theme") || "dark"); } catch {}
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = document.body.classList.contains("light-theme") ? "dark" : "light";
+      applyTheme(next);
+      try { localStorage.setItem("kodingo-theme", next); } catch {}
+    });
+  }
+  const loader = $("#appLoader");
+  if (loader) {
+    setTimeout(() => loader.classList.add("hidden"), 250);
+  }
+})();
 
 let activeUnitTest = null;
 

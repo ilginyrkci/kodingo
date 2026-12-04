@@ -1076,3 +1076,108 @@ body {
 .section-kicker {
   color: #22c55e !important;
 }
+
+/* Loading Screen */
+.app-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #111315;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.app-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.app-loader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-loader-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+
+.app-loader-spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid rgba(255, 255, 255, 0.14);
+  border-top-color: #16a34a;
+  border-radius: 50%;
+  animation: kodingoSpin 0.75s linear infinite;
+}
+
+@keyframes kodingoSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Theme Toggle & Light Mode */
+.theme-toggle-btn {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #262a30;
+  background: #181b1f;
+  color: #eceef0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+body.light-theme {
+  background: #f4f6f8 !important;
+  color: #16181d !important;
+}
+
+body.light-theme .sidebar,
+body.light-theme .panel,
+body.light-theme .stat-card,
+body.light-theme .badge-card,
+body.light-theme .chat-history-panel,
+body.light-theme .lesson-dialog,
+body.light-theme .theme-toggle-btn {
+  background: #ffffff !important;
+  border-color: #e2e6ec !important;
+  color: #16181d !important;
+}
+
+body.light-theme .duo-node-title,
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme strong {
+  color: #16181d !important;
+}
+
+/* Project Story Grid */
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.story-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #16a34a;
+  letter-spacing: 0.06em;
+}
