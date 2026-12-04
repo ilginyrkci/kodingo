@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121b">
+  <title>Kodingo — JavaScript öğrenme yolculuğun</title>
+  <link rel="icon" type="image/png" href="image/2.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=28">
+</head>
+
+<body>
+  <div id="publicView" class="public-view">
+    <header class="public-header">
+      <a class="brand public-brand" href="#home" aria-label="Kodingo ana sayfa"><img class="brand-mark brand-logo-img"
+          src="image/2.png" alt="Kodingo"><span>odingo<span class="brand-dot">.</span></span></a>
+      <button id="publicMenuToggle" class="public-menu-toggle" type="button" aria-label="Menüyü aç"
+        aria-expanded="false">☰</button>
+      <nav id="publicNav" class="public-nav" aria-label="Site menüsü">
+        <a class="public-nav-link active" href="#home">Ana sayfa</a>
+        <a class="public-nav-link" href="#about">Hakkımızda</a>
+        <a class="public-nav-link" href="#contact">İletişim</a>
+        <button id="publicLoginButton" class="public-login" type="button" data-open-auth="login">Giriş yap</button>
+        <button id="returnToPanelButton" class="public-login hidden" type="button">Panele dön</button>
+        <button id="publicSignupButton" class="button button-primary public-signup" type="button"
+          data-open-auth="signup">Ücretsiz başla <span>↗</span></button>
+      </nav>
+    </header>
+    <main class="public-main">
+      <section id="home" class="public-hero">
+        <div class="public-hero-copy" data-reveal="left">
+          <div class="eyebrow"><span class="eyebrow-line"></span> KENDİ HIZINDA, ADIM ADIM</div>
+          <h1>JavaScript öğrenmek<br>gözünde <span>büyümesin.</span></h1>
+          <p>30 günlük öğrenme planıyla temellerden gerçek projelere ilerle. Her gün biraz kod yaz, ne kadar yol
+            aldığını gör.</p>
+          <div class="public-hero-actions">
+            <button class="button button-primary public-hero-cta" type="button" data-open-auth="signup">Öğrenmeye başla
+              <span>↗</span></button>
+            <a class="public-secondary-link" href="#about"><span>◎</span> Yolculuğu keşfet</a>
+          </div>
+          <div class="public-trust">
+            <div class="trust-avatars"><span>J</span><span>{ }</span><span>JS</span></div>
+            <p><strong>Her gün küçük bir adım.</strong><br>Bir sonraki projen için sağlam bir temel.</p>
+          </div>
+        </div>
+        <div class="public-hero-art" aria-label="JavaScript kodu örneği" data-reveal="right">
+          <div class="hero-art-glow"></div>
+          <div class="hero-art-orbit orbit-large"></div>
+          <div class="hero-art-orbit orbit-small"></div>
+          <div class="hero-code-card">
+            <div class="hero-code-top">
+              <div class="window-dots"><i></i><i></i><i></i></div><span>bugunun-hedefi.js</span><span
+                class="code-live"><i></i> çalışıyor</span>
+            </div>
+            <pre><span class="code-comment">// Her gün yeni bir adım</span>
+<span class="code-purple">const</span> <span class="code-blue">hedef</span> = {
+  gun: <span class="code-yellow">1</span>,
+  konu: <span class="code-green">"JavaScript"</span>,
+  devamEt: <span class="code-purple">true</span>
+};
+
+<span class="code-purple">if</span> (hedef.devamEt) {
+  <span class="code-blue">ogren</span>(hedef.konu);
+}</pre>
+            <div class="hero-code-footer"><span>✦ Bugün başla</span><span>01 <i>/ 30 gün</i></span></div>
+          </div>
+          <div class="floating-xp"><span>✦</span>
+            <div><strong>+30 XP</strong><small>Harika başlangıç!</small></div>
+          </div>
+          <div class="floating-streak"><span>♨</span>
+            <div><strong>Serini başlat</strong><small>Her gün biraz pratik</small></div>
+          </div>
+          <span class="hero-star hero-star-one">✦</span><span class="hero-star hero-star-two">✳</span>
+        </div>
+      </section>
+
+      <section class="public-highlights" aria-label="Öğrenme planı özellikleri">
+        <article data-reveal="left"><span class="highlight-icon purple-icon">▤</span>
+          <div><strong>30 günlük yol haritası</strong>
+            <p>Her güne özel konu ve alıştırma</p>
+          </div>
+        </article>
+        <article data-reveal="up"><span class="highlight-icon green-icon">⌘</span>
+          <div><strong>Yazarak öğren</strong>
+            <p>Kodunu yaz, çalıştır, sonucunu gör</p>
+          </div>
+        </article>
+        <article data-reveal="right"><span class="highlight-icon orange-icon">✧</span>
+          <div><strong>İlerlemeni takip et</strong>
+            <p>XP, seri günleri ve rozetler</p>
+          </div>
+        </article>
+      </section>
+
+      <section id="about" class="public-about">
+        <div class="public-section-intro" data-reveal="left">
+          <p class="section-kicker">KODİNGO HAKKINDA</p>
+          <h2>Ezberlemek değil,<br><span>yaparak öğrenmek.</span></h2>
+          <p>Kodingo, JavaScript'e nereden başlayacağını bilemeyenler için hazırlanmış 30 günlük bir öğrenme yolculuğu.
+            Her konu, kısa bir açıklama, çalışan bir örnek ve deneyebileceğin bir alıştırmayla geliyor.</p><button
+            class="text-button" type="button" data-open-auth="signup">Kendi yolculuğunu başlat <span>→</span></button>
+        </div>
+        <div class="about-cards">
+          <article class="about-card" data-reveal="right" style="--reveal-delay: 40ms"><span
+              class="about-card-number">01</span>
+            <div class="about-card-icon">⌁</div>
+            <h3>Temelleri kur</h3>
+            <p>Değişkenler, koşullar, fonksiyonlar ve veri yapılarıyla sağlam bir başlangıç yap.</p><span
+              class="about-card-days">GÜN 01 — 10</span>
+          </article>
+          <article class="about-card" data-reveal="right" style="--reveal-delay: 130ms"><span
+              class="about-card-number">02</span>
+            <div class="about-card-icon">◇</div>
+            <h3>Web'i canlandır</h3>
+            <p>DOM, olaylar ve tarayıcı API'leriyle etkileşimli deneyimler oluştur.</p><span class="about-card-days">GÜN
+              11 — 20</span>
+          </article>
+          <article class="about-card" data-reveal="right" style="--reveal-delay: 220ms"><span
+              class="about-card-number">03</span>
+            <div class="about-card-icon">✳</div>
+            <h3>İleriye taşı</h3>
+            <p>Asenkron JavaScript, modern özellikler ve final projesiyle öğrendiklerini birleştir.</p><span
+              class="about-card-days">GÜN 21 — 30</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="public-purpose" aria-labelledby="purposeTitle">
+        <div class="purpose-heading" data-reveal="left">
+          <p class="section-kicker">BİR AMAÇLA BAŞLADI</p>
+          <h2 id="purposeTitle">Koddan daha fazlası.<br><span>Bir öğrenme yolculuğu.</span></h2>
+          <p>Her yeni başlayan için ilk adımı daha anlaşılır, daha cesaret verici ve daha sürdürülebilir kılmak
+            istiyoruz.</p>
+        </div>
+        <div class="purpose-cards">
+          <article class="purpose-card mission-card" data-reveal="left">
+            <div class="purpose-card-top"><span class="purpose-icon">✦</span><span class="purpose-label">NEDEN
+                VARIZ</span><span class="purpose-index">01 / MİSYON</span></div>
+            <h3>Misyonumuz</h3>
+            <p>JavaScript öğrenmek isteyen herkese, küçük ve uygulanabilir adımlarla ilerleyebileceği ücretsiz,
+              erişilebilir ve pratik bir başlangıç sunmak.</p>
+            <div class="purpose-visual mission-visual" aria-hidden="true"><span>&lt;/&gt;</span><i></i><i></i></div>
+          </article>
+          <article class="purpose-card vision-card" data-reveal="right">
+            <div class="purpose-card-top"><span class="purpose-icon">◎</span><span class="purpose-label">NEREYE
+                GİDİYORUZ</span><span class="purpose-index">02 / VİZYON</span></div>
+            <h3>Vizyonumuz</h3>
+            <p>Teknoloji öğrenmeyi herkes için ulaşılabilir hale getiren; merakı gerçek projelere, ilk satır kodu ise
+              özgüvene dönüştüren bir öğrenme alanı olmak.</p>
+            <div class="purpose-visual vision-visual" aria-hidden="true"><span>JS</span><i></i><i></i></div>
+          </article>
+        </div>
+        <div class="purpose-signoff" data-reveal="up"><span>01</span>
+          <p>Merak et.</p><i></i><span>02</span>
+          <p>Deneyerek öğren.</p><i></i><span>03</span>
+          <p>Kendi yolunu çiz.</p>
+        </div>
+      </section>
+
+      <section class="public-journey">
+        <div data-reveal="left">
+          <p class="section-kicker">HER GÜN BİR ADIM</p>
+          <h2>Öğrenme şeklin,<br><span>sana göre.</span></h2>
+          <p>Dersini aç, örneği incele, kendi kodunu editöre yaz ve çalıştır. İlerledikçe XP kazan, serini koru ve yeni
+            rozetler keşfet.</p>
+        </div>
+        <div class="journey-steps" data-reveal="right">
+          <div class="journey-step"><span>1</span>
+            <div><strong>Konuyu öğren</strong>
+              <p>Kısa açıklama ve anlaşılır kod örnekleri</p>
+            </div>
+          </div>
+          <div class="journey-step"><span>2</span>
+            <div><strong>Kendin dene</strong>
+              <p>Tarayıcıdaki editörde kodunu çalıştır</p>
+            </div>
+          </div>
+          <div class="journey-step"><span>3</span>
+            <div><strong>İlerlemeni kutla</strong>
+              <p>XP, seviye, seri ve rozetlerle motivasyonunu koru</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="public-contact">
+        <div class="contact-copy" data-reveal="left">
+          <p class="section-kicker">BİZİMLE İLETİŞİME GEÇ</p>
+          <h2>Bir fikrin mi var?<br><span>Seni dinliyoruz.</span></h2>
+          <p>Öğrenme deneyimi hakkında düşünceni, önerini veya merak ettiğin bir konuyu bize ilet.</p>
+          <div class="contact-note"><span>✉</span>
+            <p><strong>Mesaj formu</strong><br>Form şu an demo modunda çalışıyor; mesajlar sunucuya gönderilmiyor.</p>
+          </div>
+        </div>
+        <form id="contactForm" class="contact-form" data-reveal="right">
+          <div class="contact-fields-row"><label>Adın<input name="name" type="text" placeholder="Adın"
+                autocomplete="name" required></label><label>E-posta<input name="email" type="email"
+                placeholder="sen@ornek.com" autocomplete="email" required></label></div>
+          <label>Konu<input name="subject" type="text" placeholder="Mesajının konusu" required></label>
+          <label>Mesajın<textarea name="message" rows="5" placeholder="Bize biraz bahset..."
+              required></textarea></label>
+          <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
+          <button class="button button-primary contact-submit" type="submit">Mesajı hazırla <span>↗</span></button>
+        </form>
+      </section>
+    </main>
+    <footer class="public-footer" data-reveal="up">
+      <a class="brand" href="#home"><img class="brand-mark brand-logo-img" src="image/2.png"
+          alt="Kodingo"><span>odingo<span class="brand-dot">.</span></span></a>
+      <p>Öğren. Üret. İlerle.</p>
+      <nav aria-label="Alt menü"><a href="#home">Ana sayfa</a><a href="#about">Hakkımızda</a><a
+          href="#contact">İletişim</a><button type="button" data-open-auth="login">Giriş yap</button></nav>
+      <span class="footer-copyright">© 2026 Kodingo · JavaScript öğrenme yolculuğun</span>
+    </footer>
+  </div>
+
+  <div id="authView" class="auth-view hidden">
+    <section class="auth-brand">
+      <a class="brand" href="#home" data-back-to-home aria-label="Kodingo ana sayfa"><img
+          class="brand-mark brand-logo-img" src="image/2.png" alt="Kodingo"><span>odingo<span
+            class="brand-dot">.</span></span></a>
+      <div class="auth-hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> KENDİ HIZINDA ÖĞREN</div>
+        <h1>30 günde<br>JavaScript'te<br><span>ustalaş.</span></h1>
+        <p>Her gün küçük bir adım. Bir ay sonra kendi fikirlerini çalışan projelere dönüştür.</p>
+        <div class="auth-highlights">
+          <div><strong>30</strong><span>özenle hazırlanmış ders</span></div>
+          <div><strong>∞</strong><span>üretebileceğin fikir</span></div>
+        </div>
+      </div>
+      <div class="auth-orbit orbit-one"></div>
+      <div class="auth-orbit orbit-two"></div>
+      <div class="auth-footer">© 2026 Kodingo <span>Öğren. Üret. İlerle.</span></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <button id="backToHomeButton" class="auth-back-button" type="button">← Siteye dön</button>
+        <div class="mobile-brand"><img class="brand-mark brand-logo-img" src="image/2.png" alt="Kodingo"> odingo<span
+            class="brand-dot">.</span></div>
+        <p class="section-kicker">YOLCULUĞUNA BAŞLA</p>
+        <h2 id="authTitle">Tekrar hoş geldin</h2>
+        <p class="auth-subtitle" id="authSubtitle">Öğrenme yolculuğuna kaldığın yerden devam et.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Giriş veya hesap oluştur">
+          <button class="auth-tab active" type="button" data-auth-mode="login" role="tab" aria-selected="true">Giriş
+            yap</button>
+          <button class="auth-tab" type="button" data-auth-mode="signup" role="tab" aria-selected="false">Hesap
+            oluştur</button>
+        </div>
+        <form id="authForm">
+          <label for="nameInput" id="nameField" class="form-field hidden">Adın
+            <input id="nameInput" name="name" type="text" autocomplete="name" placeholder="Örn. Deniz">
+          </label>
+          <label for="emailInput" class="form-field">E-posta adresi
+            <input id="emailInput" name="email" type="email" autocomplete="email" placeholder="sen@ornek.com" required>
+          </label>
+          <label for="passwordInput" class="form-field">Şifre
+            <input id="passwordInput" name="password" type="password" autocomplete="current-password"
+              placeholder="En az 6 karakter" minlength="6" required>
+          </label>
+          <p id="authError" class="form-error" role="alert"></p>
+          <button class="button button-primary auth-submit" type="submit"><span id="authSubmitText">Giriş
+              yap</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="privacy-note"><span aria-hidden="true">◈</span> Demo hesap bilgilerin yalnızca bu tarayıcıda saklanır.
+        </p>
+      </div>
+      <div class="auth-bottom">Bir satır kod, bir adım ileri <span>✦</span></div>
+    </section>
+  </div>
+
+  <div id="appView" class="app-view hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="#overviewSection" data-app-home aria-label="Kodingo ana sayfa"><img
+          class="brand-mark brand-logo-img" src="image/2.png" alt="Kodingo"><span>odingo<span
+            class="brand-dot">.</span></span></a>
+      <div class="sidebar-label">ÇALIŞMA ALANI</div>
+      <nav class="side-nav" aria-label="Ana menü">
+        <a class="nav-link active" href="#overviewSection" data-section="overview"><span class="nav-icon">⌂</span> Ana
+          sayfa</a>
+        <a class="nav-link" href="#assistant" data-section="assistant"><span class="nav-icon">✳</span> AI öğretmen</a>
+        <a class="nav-link" href="#roadmap" data-section="roadmap"><span class="nav-icon">▤</span> Öğrenme planı</a>
+        <a class="nav-link" href="#achievements" data-section="achievements"><span class="nav-icon">✧</span> Rozetler
+          <span class="nav-count" id="badgeNavCount">0</span></a>
+        <a class="nav-link" href="#profile" data-section="profile"><span class="nav-icon">👤</span> Profilim</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <button id="returnToSiteButton" class="site-home-button" type="button"><span class="nav-icon">↗</span> Site ana
+        sayfası</button>
+      <div class="sidebar-quote"><span class="quote-spark">✦</span>
+        <p>Her uzman bir zamanlar yeni başlayan biriydi.</p><span>BUGÜNÜN HATIRLATICISI</span>
+      </div>
+      <button id="logoutButton" class="logout-button"><span class="nav-icon">↪</span> Çıkış yap</button>
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">J</div>
+        <div class="user-meta"><strong id="sidebarName">Öğrenci</strong><span>Kaşif · Seviye 1</span></div>
+        <span class="user-menu-dot">•••</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Menüyü aç">☰</button>
+        <div class="breadcrumb">Öğrenme alanı <span>/</span> <strong id="breadcrumbName">Ana sayfa</strong></div>
+        <div class="topbar-right">
+          <div class="streak-pill"><span>♨</span><strong id="topStreak">0</strong><small>gün seri</small></div>
+          <div class="top-avatar" id="topAvatar">J</div>
+        </div>
+      </header>
+
+      <section id="overviewSection" class="page-section">
+        <div class="welcome-row">
+          <div>
+            <p class="section-kicker" id="todayLabel">BUGÜNÜN YOLCULUĞU</p>
+            <h1>Merhaba, <span id="welcomeName">öğrenci</span> <span class="wave">✦</span></h1>
+            <p class="welcome-copy">Harika bir gün, yeni bir şey öğrenmek için. Hazır mısın?</p>
+          </div>
+          <div class="date-chip"><span class="date-icon">◷</span><span id="currentDate">Bugün</span></div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="hero-tag"><span></span> 30 GÜNLÜK ÖĞRENME PLANI</div>
+            <h2 id="heroTitle">Kod yazmaya<br>bugün başla.</h2>
+            <p id="heroDescription">Küçük adımlarla JavaScript temellerinden ileri seviye projelere ilerle.</p>
+            <button id="continueButton" class="button button-light" type="button">Derse devam et <span>↗</span></button>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-ring ring-a"></div>
+            <div class="visual-ring ring-b"></div>
+            <div class="code-window">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <code><span class="code-purple">const</span> <span class="code-blue">future</span> = <span class="code-yellow">you</span>.<span class="code-pink">learn</span>();<br><span class="code-purple">if</span> (future) {<br>&nbsp;&nbsp;<span class="code-blue">levelUp</span>();<br>}</code>
+              <div class="code-cursor"></div>
+            </div>
+            <span class="visual-spark spark-a">✳</span><span class="visual-spark spark-b">✦</span>
+          </div>
+          <div class="hero-progress"><span id="heroProgressText">0 / 30 gün tamamlandı</span>
+            <div class="hero-track"><span id="heroProgressBar"></span></div><strong id="heroProgressPercent">0%</strong>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <div class="stat-heading"><span>TOPLAM XP</span><span class="stat-icon xp-icon">✦</span></div>
+            <div class="stat-value"><strong id="xpValue">0</strong><span>XP</span></div>
+            <div class="stat-foot"><span class="mini-dot purple"></span><span id="xpUntilNext">Seviye atlamak için 100
+                XP</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading"><span>GÜN SERİSİ</span><span class="stat-icon streak-icon">♨</span></div>
+            <div class="stat-value"><strong id="streakValue">0</strong><span>gün</span></div>
+            <div class="stat-foot"><span class="mini-dot orange"></span><span>Öğrenme ritmini koru</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading"><span>TAMAMLANAN</span><span class="stat-icon done-icon">✓</span></div>
+            <div class="stat-value"><strong id="completedValue">0</strong><span>/ 30 gün</span></div>
+            <div class="stat-foot"><span class="mini-dot green"></span><span id="completionFoot">İlk adımını at</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading"><span>SEVİYE</span><span class="stat-icon level-icon">⌁</span></div>
+            <div class="stat-value"><strong id="levelValue">1</strong><span id="levelName">Kaşif</span></div>
+            <div class="level-track"><span id="levelProgressBar"></span></div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel progress-panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">İSTİKRAR HER ŞEYDİR</p>
+                <h3>Öğrenme aktiviten</h3>
+              </div><span class="chart-period">Son 7 gün <span>⌄</span></span>
+            </div>
+            <div class="chart-legend"><span><i></i> Günlük XP</span><span class="chart-total" id="chartTotal">Bu hafta 0
+                XP</span></div>
+            <div class="chart-wrap"><canvas id="progressChart" aria-label="Son yedi gündeki günlük XP grafiği"
+                role="img"></canvas>
+              <div class="chart-labels" id="chartLabels"></div>
+            </div>
+          </section>
+          <section class="panel today-panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">KÜÇÜK ADIMLAR</p>
+                <h3>Bugünkü görevlerin</h3>
+              </div><span class="task-count" id="taskCount">0 / 3</span>
+            </div>
+            <p class="today-topic" id="todayTopic">Dersini seç ve öğrenmeye başla</p>
+            <div class="today-tasks" id="todayTasks"></div>
+            <button id="todayLessonButton" class="text-button" type="button">Dersi aç <span>→</span></button>
+          </section>
+        </div>
+
+        <section class="panel roadmap-panel" id="roadmapPreview">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">30 GÜNDE USTALAŞ</p>
+              <h3>Öğrenme yol haritan</h3>
+            </div><button class="text-button" data-navigate="roadmap" type="button">Tüm planı gör
+              <span>→</span></button>
+          </div>
+          <div id="roadmapPreviewContent" class="roadmap-preview-content"></div>
+        </section>
+
+        <section class="panel badges-panel" id="achievementsPreview">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">KÜÇÜK KAZANIMLAR, BÜYÜK İLERLEME</p>
+              <h3>Rozet koleksiyonun</h3>
+            </div><button class="text-button" data-navigate="achievements" type="button">Tüm rozetler
+              <span>→</span></button>
+          </div>
+          <div class="badge-strip" id="badgePreview"></div>
+        </section>
+      </section>
+
+      <section id="assistantSection" class="page-section hidden">
+        <div class="page-heading assistant-page-heading">
+          <p class="section-kicker">TAKILDIĞIN YERDE SOR</p>
+          <h1>AI öğretmenin</h1>
+          <p>JavaScript sorularını sor; örneklerle, adım adım açıklamalar al.</p>
+        </div>
+        <div class="assistant-workspace">
+          <aside class="chat-history-panel" aria-label="Geçmiş sohbetler">
+            <div class="chat-history-heading">
+              <p class="section-kicker">SOHBETLERİN</p>
+              <h2>Geçmiş sohbetler</h2>
+            </div>
+            <button id="newChatButton" class="chat-new-button" type="button">+ Yeni sohbet</button>
+            <div id="chatHistoryList" class="chat-history-list" aria-label="Kayıtlı sohbetler"></div>
+          </aside>
+          <div class="assistant-shell">
+            <div class="assistant-topline">
+              <div class="assistant-brand-icon">✳</div>
+              <div><strong>Kodingo AI</strong><span>Python + Groq · Kodlama öğrenme asistanı</span></div><span
+                class="assistant-online"><i></i> Hazır</span>
+            </div>
+            <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+            </div>
+            <div class="suggested-prompts"><span>Şunları sorabilirsin</span>
+              <div><button type="button"
+                  data-prompt="let ve const arasındaki farkı basit bir örnekle anlatır mısın?">let ve const
+                  farkı</button><button type="button"
+                  data-prompt="JavaScript'te map ve filter metotlarını örneklerle açıklar mısın?">map ve
+                  filter</button><button type="button"
+                  data-prompt="async/await nedir? Günlük hayattan bir benzetme ve kısa bir kod örneği ver.">async/await
+                  nedir?</button></div>
+            </div>
+            <form id="chatForm" class="chat-composer">
+              <label class="sr-only" for="chatInput">JavaScript sorun</label>
+              <textarea id="chatInput" rows="2" maxlength="4000" placeholder="JavaScript hakkında bir soru yaz..."
+                required></textarea>
+              <div class="composer-footer"><span>Enter ile gönder · Shift + Enter ile yeni satır</span><span
+                  id="chatCharCount">0 / 4000</span><button id="sendChatButton" class="button button-primary"
+                  type="submit"><span>Gönder</span><span aria-hidden="true">↗</span></button></div>
+            </form>
+            <p class="assistant-disclaimer">Yapay zekâ yanıtları hatalı olabilir. Önemli bilgileri kodunu çalıştırarak
+              doğrula.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmapSection" class="page-section hidden">
+        <div class="page-heading">
+          <p class="section-kicker">ADIM ADIM USTALAŞ</p>
+          <h1>Öğrenme planı</h1>
+          <p id="roadmapSubtitle">Temellerden ileri seviyeye, 30 günlük JavaScript yolculuğun.</p>
+          <div id="trackSwitcher" class="track-switcher" role="group" aria-label="Öğrenme alanı seç">
+            <button type="button" class="track-pill" data-switch-track="html">🧱 HTML</button>
+            <button type="button" class="track-pill" data-switch-track="css">🎨 CSS</button>
+            <button type="button" class="track-pill active" data-switch-track="js">⚡ JavaScript</button>
+          </div>
+        </div>
+        <div class="roadmap-summary">
+          <div><strong id="roadmapDone">0</strong><span> / 30 gün tamamlandı</span></div>
+          <div class="roadmap-track"><span id="roadmapProgress"></span></div>
+        </div>
+        <div id="roadmapList" class="roadmap-list"></div>
+      </section>
+
+      <section id="achievementsSection" class="page-section hidden">
+        <div class="page-heading">
+          <p class="section-kicker">İLERLEMENİ KUTLA</p>
+          <h1>Rozet koleksiyonu</h1>
+          <p>Her rozet, öğrenme yolculuğunda attığın bir adımın hatırası.</p>
+        </div>
+        <div class="achievement-summary"><span class="achievement-star">✧</span>
+          <div><strong id="achievementCount">0 / 8</strong><span> rozet kazanıldı</span></div>
+        </div>
+        <div id="achievementGrid" class="achievement-grid"></div>
+      </section>
+
+      <section id="profileSection" class="page-section hidden">
+        <div class="page-heading">
+          <p class="section-kicker">HESAP BİLGİLERİ</p>
+          <h1>Profilim</h1>
+          <p>Kişisel bilgilerini ve öğrenme tercihlerini buradan güncelleyebilirsin.</p>
+        </div>
+        <div class="panel" style="max-width: 520px; padding: 20px;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <label><strong>Ad</strong><input id="profileNameInput" class="onboarding-input" type="text" maxlength="40"
+                placeholder="Adın"></label>
+            <label><strong>E-posta</strong><input id="profileEmailInput" class="onboarding-input" type="email" disabled
+                style="opacity:0.65; cursor:not-allowed;"></label>
+            <label><strong>Yaş</strong><input id="profileAgeInput" class="onboarding-input" type="number" min="6"
+                max="99" placeholder="Yaşın"></label>
+            <label><strong>Öğrenme Alanı</strong>
+              <select id="profileTrackSelect" class="onboarding-input">
+                <option value="html">🧱 HTML</option>
+                <option value="css">🎨 CSS</option>
+                <option value="js">⚡ JavaScript</option>
+              </select>
+            </label>
+            <button id="saveProfileBtn" class="button button-primary" type="button"
+              style="align-self:flex-start; margin-top:4px;">Değişiklikleri Kaydet ✓</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="onboardingModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="modal-backdrop"></div>
+    <article class="lesson-dialog onboarding-dialog">
+      <div class="onboarding-progress-wrap">
+        <div class="onboarding-progress-track">
+          <div id="onboardingProgressBar" class="onboarding-progress-bar"></div>
+        </div>
+        <span id="onboardingStepLabel">Adım 1 / 3</span>
+      </div>
+      <div id="onboardingStep1" class="onboarding-step">
+        <p class="section-kicker">YOLCULUĞUNU SEÇ</p>
+        <h2 id="onboardingTitle">Ne öğrenmek istiyorsun?</h2>
+        <div class="onboarding-tracks">
+          <button type="button" class="onboarding-track-card" data-track="html">
+            <span class="track-emoji">🧱</span>
+            <strong>HTML</strong>
+            <span>Sayfa yapısı ve etiketler</span>
+          </button>
+          <button type="button" class="onboarding-track-card" data-track="css">
+            <span class="track-emoji">🎨</span>
+            <strong>CSS</strong>
+            <span>Renkler, düzen ve animasyon</span>
+          </button>
+          <button type="button" class="onboarding-track-card selected" data-track="js">
+            <span class="track-emoji">⚡</span>
+            <strong>JavaScript</strong>
+            <span>Etkileşim ve programlama</span>
+          </button>
+        </div>
+      </div>
+      <div id="onboardingStep2" class="onboarding-step hidden">
+        <p class="section-kicker">TANIŞALIM</p>
+        <h2>Adın ne?</h2>
+        <input id="onboardingNameInput" class="onboarding-input" type="text" maxlength="40" placeholder="Örn: Ahmet">
+      </div>
+      <div id="onboardingStep3" class="onboarding-step hidden">
+        <p class="section-kicker">SON ADIM</p>
+        <h2>Kaç yaşındasın?</h2>
+        <input id="onboardingAgeInput" class="onboarding-input" type="number" min="6" max="99" placeholder="Örn: 16">
+      </div>
+      <div class="onboarding-actions">
+        <button id="onboardingBackBtn" class="button" type="button">← Geri</button>
+        <button id="onboardingNextBtn" class="button button-primary" type="button">Devam et →</button>
+      </div>
+    </article>
+  </div>
+
+  <div id="unitTestModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="unitTestTitle">
+    <div class="modal-backdrop" data-close-unit-test></div>
+    <article class="lesson-dialog onboarding-dialog">
+      <div class="lesson-topline"><span id="unitTestLabel">ÜNİTE 1 SINAVI</span><span>✦ +50 XP</span></div>
+      <h2 id="unitTestTitle">5 Adımı Test Et!</h2>
+      <p id="unitTestSubtitle" class="lesson-intro">Bu ünitede öğrendiklerini kanıtla. Hata yaparsan ünite başa döner!
+      </p>
+      <div id="unitTestQuestions" class="unit-test-questions"></div>
+      <div class="onboarding-actions">
+        <button id="unitTestCancelBtn" class="button" type="button" data-close-unit-test>Kapat</button>
+        <button id="unitTestSubmitBtn" class="button button-primary" type="button">Cevapları Kontrol Et ✓</button>
+      </div>
+    </article>
+  </div>
+
+  <div id="lessonModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="lesson-dialog">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Dersi kapat" data-close-modal>×</button>
+      <div class="lesson-topline"><span id="lessonDayLabel">GÜN 01</span><span id="lessonXP">✦ 30 XP</span></div>
+      <p class="section-kicker" id="lessonCategory">JAVASCRIPT TEMELLERİ</p>
+      <h2 id="lessonTitle">JavaScript'e hoş geldin</h2>
+      <p id="lessonIntro" class="lesson-intro"></p>
+      <div class="lesson-concept"><span class="concept-icon">{ }</span>
+        <div><strong>Bugünün kavramı</strong>
+          <p id="lessonConcept"></p>
+        </div>
+      </div>
+      <div class="lesson-code"><span>ÖRNEK KOD</span>
+        <pre id="lessonCode"></pre><button id="copyCodeButton" type="button">Kodu kopyala</button>
+      </div>
+      <div class="lesson-challenge">
+        <div><span class="challenge-number">01</span>
+          <div><strong>Mini meydan okuma</strong>
+            <p id="lessonChallenge"></p>
+          </div>
+        </div><button id="challengeReveal" class="text-button" type="button">İpucu <span>↗</span></button>
+        <p class="challenge-hint hidden" id="challengeHint"></p>
+      </div>
+      <section class="exercise-panel" aria-labelledby="exerciseTitle">
+        <div class="exercise-heading">
+          <div><span class="section-kicker">SIRA SENDE</span>
+            <h3 id="exerciseTitle">Kodunu yaz ve çalıştır</h3>
+          </div><span class="exercise-language">JAVASCRIPT</span>
+        </div>
+        <p class="exercise-instruction">Meydan okumayı çözmek için kodunu aşağıya yaz. Çalıştır düğmesi veya Ctrl +
+          Enter çıktını gösterecek.</p>
+        <label class="sr-only" for="exerciseEditor">JavaScript kod editörü</label>
+        <textarea id="exerciseEditor" class="exercise-editor" spellcheck="false" autocapitalize="off" autocomplete="off"
+          autocorrect="off" placeholder="// JavaScript kodunu buraya yaz&#10;console.log('Merhaba!');"></textarea>
+        <div class="exercise-toolbar"><button id="loadExampleButton" class="text-button" type="button">Örnek kodu yükle
+            <span>↗</span></button><button id="runExerciseButton" class="button button-primary exercise-run"
+            type="button"><span aria-hidden="true">▶</span> Çalıştır</button></div>
+        <div class="exercise-output" aria-live="polite">
+          <div class="output-heading"><span>ÇIKTI</span><span id="exerciseStatus">Henüz çalıştırılmadı</span></div>
+          <pre id="exerciseOutput">Çalıştırdığında kodunun çıktısı burada görünecek.</pre>
+        </div>
+      </section>
+      <div class="lesson-actions"><span id="lessonStatus">Görevlerini tamamlayarak XP kazan</span><button
+          id="completeLessonButton" class="button button-primary" type="button">Dersi tamamla <span>✓</span></button>
+      </div>
+    </article>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=25"></script>
+</body>
+
+</html>
